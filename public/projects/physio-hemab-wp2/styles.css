@@ -514,6 +514,14 @@ h3 {
   font-size: 10px;
 }
 
+.panel-title-row:has(.chart-info) { position: relative; align-items: flex-start; }
+#diaryContent > .dashboard-grid > .panel.span-4 .panel-title-row { min-height: 40px; align-items: flex-start; }
+.chart-info { position: static; flex-shrink: 0; }
+.chart-info summary { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #8b9dac; border-radius: 50%; color: #17324d; background: #f1f6fa; font: bold 17px Georgia, serif; cursor: pointer; list-style: none; }
+.chart-info summary::-webkit-details-marker { display: none; }
+.chart-info-content { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: min(340px, calc(100vw - 64px)); max-height: min(320px, 60vh); overflow: auto; padding: 14px; background: #fff; color: #17324d; border: 1px solid #c7d5e0; border-radius: 9px; box-shadow: 0 8px 24px #17324d30; font-size: 13px; line-height: 1.5; }
+.chart-info-content p { margin: 0 0 12px; }
+
 .span-4 {
   grid-column: span 4;
 }
