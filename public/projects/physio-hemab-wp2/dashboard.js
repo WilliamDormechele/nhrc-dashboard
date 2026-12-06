@@ -439,16 +439,33 @@
     `;
   }
 
-  function panel(title, content, span = 6, className = "") {
+  function panel(title, content, span = 6, className = "", help = "") {
     return `
       <article class="panel span-${span} ${className}">
         <div class="panel-title-row">
           <h3>${escapeHtml(title)}</h3>
+          ${help ? `<details class="chart-info"><summary aria-label="About ${escapeHtml(title)}" title="About this chart">i</summary><div class="chart-info-content"><p>${escapeHtml(help)}</p><button type="button" class="btn btn-secondary" data-close-chart-info>Close</button></div></details>` : ""}
         </div>
         ${content}
       </article>
     `;
   }
+
+  document.addEventListener("click", event => {
+    document.querySelectorAll(".chart-info[open]").forEach(info => {
+      if (!info.contains(event.target) || event.target.closest("[data-close-chart-info]")) {
+        info.removeAttribute("open");
+        if (info.contains(event.target)) info.querySelector("summary").focus({ preventScroll: true });
+      }
+    });
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    document.querySelectorAll(".chart-info[open]").forEach(info => {
+      info.removeAttribute("open");
+      info.querySelector("summary").focus({ preventScroll: true });
+    });
+  });
 
   function emptyState(message) {
     return `<div class="empty-state">${escapeHtml(message)}</div>`;
@@ -1260,7 +1277,7 @@
       </div>
 
       <div class="dashboard-grid">
-        ${panel("Mean Weekly Total Call Attempts per Participant", '<p>For each Monday–Sunday week, add the numeric call attempts across each participant’s diary records, then average those participant totals. Weeks use diary dates and the current filters. More and blank answers are omitted; participants with no numeric answers are excluded. Answers of 3 and 2 for one participant contribute a weekly total of 5. This is not the mean per diary interview.</p>' + chartCanvas("diaryCalls", true), 4)}
+        ${panel("Mean Weekly Total Call Attempts per Participant", chartCanvas("diaryCalls", true), 4, "", "For each Monday–Sunday week, add the numeric call attempts across each participant’s diary records, then average those participant totals. Weeks use diary dates and the current filters. More and blank answers are omitted; participants with no numeric answers are excluded. Answers of 3 and 2 for one participant contribute a weekly total of 5. This is not the mean per diary interview.")}
         ${panel("Interview Held on Same Day", chartCanvas("diaryTiming", true), 4)}
         ${panel("Activity Diaries Recorded per Week", chartCanvas("diaryInstances", true), 4)}
         ${panel(
