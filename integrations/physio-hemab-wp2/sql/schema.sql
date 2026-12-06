@@ -100,9 +100,14 @@ CREATE TABLE IF NOT EXISTS physio_hemab_wp2.dashboard_config (
 INSERT INTO physio_hemab_wp2.dashboard_config (config_key, config_value)
 VALUES
     ('participant_target', '200'::jsonb),
-    ('activity_diaries_expected_per_participant', '6'::jsonb)
+    ('activity_diaries_expected_per_participant', '5'::jsonb)
 ON CONFLICT (config_key) DO NOTHING;
 
+
+-- Study decision communicated 3 December 2026: five diaries per participant.
+UPDATE physio_hemab_wp2.dashboard_config
+SET config_value = '5'::jsonb, updated_at = NOW()
+WHERE config_key = 'activity_diaries_expected_per_participant' AND config_value = '6'::jsonb;
 
 CREATE TABLE IF NOT EXISTS physio_hemab_wp2.facility_targets (
     facility TEXT PRIMARY KEY,

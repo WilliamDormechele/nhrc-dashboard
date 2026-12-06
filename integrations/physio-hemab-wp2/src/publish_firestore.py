@@ -248,7 +248,7 @@ def _build_snapshot(connection, project_document: dict[str, Any]) -> dict[str, A
     local_diary_expected = _scalar_config(
         connection,
         "activity_diaries_expected_per_participant",
-        6,
+        5,
     )
     local_return_window = _scalar_config(
         connection,
@@ -267,7 +267,7 @@ def _build_snapshot(connection, project_document: dict[str, Any]) -> dict[str, A
     activity_diaries_expected = int(
         remote_config.get("activityDiariesExpectedPerParticipant")
         or local_diary_expected
-        or 6
+        or 5
     )
 
     if "returnWindowDays" in remote_config:

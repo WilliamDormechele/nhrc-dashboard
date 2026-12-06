@@ -818,7 +818,7 @@
 
   function diaryCompletionScope(participants, diaries) {
     const recordedOnly = Boolean(state.filters.collector || state.filters.dateFrom || state.filters.dateTo);
-    const expected = recordedOnly ? diaries.length : participants.length * Number(state.data?.config?.activityDiariesExpectedPerParticipant || 6);
+    const expected = recordedOnly ? diaries.length : participants.length * Number(state.data?.config?.activityDiariesExpectedPerParticipant || 5);
     return { expected, recordedOnly };
   }
 
@@ -1260,7 +1260,7 @@
       </div>
 
       <div class="dashboard-grid">
-        ${panel("Mean Call Attempts per Participant by Week", chartCanvas("diaryCalls", true), 4)}
+        ${panel("Mean Weekly Total Call Attempts per Participant", '<p>For each Monday–Sunday week, add the numeric call attempts across each participant’s diary records, then average those participant totals. Weeks use diary dates and the current filters. More and blank answers are omitted; participants with no numeric answers are excluded. Answers of 3 and 2 for one participant contribute a weekly total of 5. This is not the mean per diary interview.</p>' + chartCanvas("diaryCalls", true), 4)}
         ${panel("Interview Held on Same Day", chartCanvas("diaryTiming", true), 4)}
         ${panel("Activity Diaries Recorded per Week", chartCanvas("diaryInstances", true), 4)}
         ${panel(
@@ -1292,7 +1292,7 @@
       data: {
         labels: meanCallsByWeek.map((row) => formatDate(row.week)),
         datasets: [{
-          label: "Mean Call Attempts",
+          label: "Mean weekly total per participant",
           data: meanCallsByWeek.map((row) => row.meanCalls),
           borderColor: COLORS.blue,
           backgroundColor: COLORS.blue,
@@ -1872,7 +1872,7 @@
           <label>
             <span>Expected Activity Diaries per participant</span>
             <input id="configExpectedDiaries" type="number" min="1" max="30" step="1"
-              value="${Number(config.activityDiariesExpectedPerParticipant || 6)}">
+              value="${Number(config.activityDiariesExpectedPerParticipant || 5)}">
           </label>
 
           <label>

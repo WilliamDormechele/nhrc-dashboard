@@ -116,7 +116,7 @@ assert(
     wp2DashboardJs.includes('canvas.addEventListener("click"') &&
     wp2DashboardJs.includes("delete options.onClick") &&
     wp2Html.includes("activeFilterChipList") &&
-    wp2Html.includes("WP2 UI build 2026-11-28.6"),
+    wp2Html.includes("WP2 UI build 2026-12-06.7"),
   "Repeat-click chart/table filter clearing is missing."
 );
 
@@ -324,7 +324,7 @@ assert(
 );
 
 assert(
-  wp2DashboardJs.includes("Mean Call Attempts per Participant by Week") &&
+  wp2DashboardJs.includes("Mean Weekly Total Call Attempts per Participant") &&
     wp2DashboardJs.includes("Interview Held on Same Day") &&
     wp2DashboardJs.includes("Activity Diaries Recorded per Week") &&
     wp2DashboardJs.includes("Devices Returned by Facility") &&
