@@ -332,7 +332,7 @@ config AS (
                 FROM physio_hemab_wp2.dashboard_config
                 WHERE config_key = 'activity_diaries_expected_per_participant'
             ),
-            6
+            5
         ) AS diaries_per_participant
 )
 SELECT
@@ -743,7 +743,7 @@ WITH diaries_per_participant AS (
             FROM physio_hemab_wp2.dashboard_config
             WHERE config_key = 'activity_diaries_expected_per_participant'
         ),
-        6
+        5
     ) AS n
 ),
 participant_forms AS (
@@ -1015,7 +1015,7 @@ WITH config AS (
             FROM physio_hemab_wp2.dashboard_config
             WHERE config_key = 'activity_diaries_expected_per_participant'
         ),
-        6
+        5
     ) AS diaries_per_participant
 ),
 participant AS (
@@ -1149,7 +1149,7 @@ config AS (
             FROM physio_hemab_wp2.dashboard_config
             WHERE config_key = 'activity_diaries_expected_per_participant'
         ),
-        6
+        5
     ) AS diaries_per_participant
 ),
 collector AS (

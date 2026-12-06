@@ -45,7 +45,7 @@ assert.equal(a.filteredDeviceSets().length,1);
 assert.ok(a.kpiCard("Incomplete Returns","1").includes('data-kpi-details="incompleteReturns"'));
 assert.ok(!a.kpiCard("Overall Study Target","200").includes("data-kpi-details"));
 a.state.filters={facility:"",collector:"",dateFrom:"",dateTo:""};
-assert.equal(a.diaryCompletionScope(a.filteredParticipants(),a.filteredDiaries()).expected,12);
+assert.equal(a.diaryCompletionScope(a.filteredParticipants(),a.filteredDiaries()).expected,10);
 assert.equal(a.diaryCompletionScope(a.filteredParticipants(),a.filteredDiaries()).recordedOnly,false);
 console.log("WP2 filter and record drill-down behavioral tests passed.");
 const parentSource=fs.readFileSync(path.join(__dirname,"../public/js/projects.js"),"utf8");

@@ -11,7 +11,7 @@ const row = (i) => ({ studyId: "S" + i, facility: i % 2 ? f1 : f2, dataCollector
 const participants = Array.from({length: 30}, (_,i)=>row(i+1));
 const activityDiaries = Array.from({length: 120}, (_,i)=>({...row(i%30+1), diaryDate: "2026-11-25", diaryInstance: Math.floor(i/30)+1, diaryComplete: true, sameDayInterview:"Yes", callsMade: 1, delayDays: 0}));
 const deviceReturns = Array.from({length: 30},(_,i)=>({redcapRecordId:"RETURN-"+String(i+1).padStart(2,"0"), deviceSet:"A"+(i%10+1), returnFacility:i%2?f1:f2, dataCollector:i%2?"Collector A":"Collector B", returnDate:i%2?"2026-11-26":"2026-11-25", returnCompletenessStatus:i===29?"Complete":"Incomplete", componentsReturned:i===29?5:4, componentsExpected:5, missingComponents:i===29?"":"Geneactive", allComponentsReturned:i===29, formComplete:true}));
-const snapshot={participants,activityDiaries,deviceReturns,deviceDistributions:[],deviceSets:[{deviceSet:"A1",currentStatus:"Distributed",latestFacility:f1,latestDistributionCollector:"Collector A",latestDistributionDate:new Date(Date.now()-7*86400000).toISOString().slice(0,10),latestDistributionRecordId:"DIST-01"}],sourceStatus:{main:{verified:true,pid:115,sourceHost:"redcap.uk-halle.de",status:"success"},devices:{verified:true,pid:116,sourceHost:"redcap.uk-halle.de",status:"success"}},config:{participantTarget:200,activityDiariesExpectedPerParticipant:6,returnWindowOptions:[1,3,7,14]},fetchedAt:"2026-11-27T09:21:06Z"};
+const snapshot={participants,activityDiaries,deviceReturns,deviceDistributions:[],deviceSets:[{deviceSet:"A1",currentStatus:"Distributed",latestFacility:f1,latestDistributionCollector:"Collector A",latestDistributionDate:new Date(Date.now()-7*86400000).toISOString().slice(0,10),latestDistributionRecordId:"DIST-01"}],sourceStatus:{main:{verified:true,pid:115,sourceHost:"redcap.uk-halle.de",status:"success"},devices:{verified:true,pid:116,sourceHost:"redcap.uk-halle.de",status:"success"}},config:{participantTarget:200,activityDiariesExpectedPerParticipant:5,returnWindowOptions:[1,3,7,14]},fetchedAt:"2026-11-27T09:21:06Z"};
 const parentSource=fs.readFileSync(path.join(root,"js/projects.js"),"utf8");
 const autoHeightSource=parentSource.slice(parentSource.indexOf("let nativeDashboardResizeObserver"),parentSource.indexOf("function clearNativeDashboardLayout"));
 snapshot.participants[29].maternalRecordComplete = false;
@@ -44,6 +44,10 @@ async function run(){
   assert.equal(await kpi('Same-Day Interviews').getAttribute('data-kpi-value'),'Unavailable');
   assert.equal(await kpi('Delayed Interviews').getAttribute('data-kpi-value'),'Unavailable');
   await f.locator('#clearFiltersBtn').click();
+  assert.match(await f.locator('#diaryContent').innerText(), /120 of 150 expected/);
+  assert.match(await f.locator('#diaryContent').innerText(), /not the mean per diary interview/);
+  const weeklyMeans = await f.locator('#diaryCalls').evaluate(canvas => window.Chart.getChart(canvas).data.datasets[0].data);
+  assert.deepEqual(weeklyMeans, [4], 'four one-attempt diary records per participant produce a weekly total mean of four');
   await f.locator('[data-section="performance"]').click();
   const rates = f.locator('article').filter({has:f.getByRole('heading',{name:'Facility completion rates',exact:true})});
   assert.match(await rates.innerText(), /97\.8%/);
